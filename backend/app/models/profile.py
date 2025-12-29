@@ -16,12 +16,11 @@ class Profile(Base):
     
     # Learner Specifics
     current_grade = Column(String, nullable=True) # e.g. "Grade 10"
-    parent_id = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=True) # Link to Parent
     
     # Tutor Specifics
     is_verified = Column(Boolean, default=False)
-    hourly_rate_min = Column(Float, default=0.0)
-    bank_account_info = Column(Text, nullable=True) # Encrypted string for payouts
+    hourly_rate = Column(Float, default=150.00) # Base negotiation rate
+    subjects = Column(Text, nullable=True) # Simple list of subjects for now
     
     # Relationships
     user = relationship("User", back_populates="profile")
